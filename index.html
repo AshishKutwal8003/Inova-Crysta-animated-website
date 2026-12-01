@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" data-color-mode="black" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toyota Innova Crysta | The Unrivaled Luxury MPV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#E11D48',
+            'background-light': '#0B0D11',
+            'background-dark': '#07080A',
+            surface: {
+              light: '#14171E',
+              dark: '#0F1116',
+              card: '#181C24',
+            },
+            accent: {
+              silver: '#E2E8F0',
+              crimson: '#E11D48',
+              muted: '#94A3B8',
+            },
+          },
+          fontFamily: {
+            display: ["'Space Grotesk'", 'sans-serif'],
+            sans: ["'Plus Jakarta Sans'", 'sans-serif'],
+          },
+          borderRadius: {
+            DEFAULT: '0.75rem',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-body antialiased overflow-x-hidden">
+  <!-- Preloader -->
+  <div id="loader" class="loader" aria-live="polite">
+    <div class="loader-inner">
+      <div class="loader-badge">TOYOTA · INNOVA CRYSTA</div>
+      <h1 class="loader-title">Preparing Mountain Sequence</h1>
+      <div class="loader-bar-track">
+        <div id="loader-bar" class="loader-bar-fill"></div>
+      </div>
+      <div class="loader-meta">
+        <span id="loader-count">0 / 235 frames</span>
+        <span id="loader-percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Live Color Mode Switcher (Accessible anywhere on the site) -->
+  <div class="color-mode-dock" role="region" aria-label="Live website color mode">
+    <span class="dock-label">Theme</span>
+    <div class="dock-pills" role="group" aria-label="Choose color mode">
+      <button class="color-pill active" data-mode="black" type="button" aria-pressed="true" title="Obsidian Black Mode">
+        <span class="swatch swatch-black"></span>
+        <span class="pill-text">Black</span>
+      </button>
+      <button class="color-pill" data-mode="white" type="button" aria-pressed="false" title="Super White Mode">
+        <span class="swatch swatch-white"></span>
+        <span class="pill-text">White</span>
+      </button>
+      <button class="color-pill" data-mode="red" type="button" aria-pressed="false" title="Crimson Red Mode">
+        <span class="swatch swatch-red"></span>
+        <span class="pill-text">Red</span>
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <!-- Scroll Animation Stage -->
+    <section id="scroll-stage" class="scroll-stage" aria-label="Innova Crysta mountain drive scroll animation">
+      <div class="sticky-viewport">
+        <!-- Stage Top Controls HUD -->
+        <div class="hud-header">
+          <div class="brand">
+            <span class="brand-dot"></span>
+            <span class="brand-name">INNOVA CRYSTA</span>
+            <span class="brand-sub">2.4L DIESEL · ZX</span>
+          </div>
+
+          <div class="hud-actions">
+            <div class="frame-readout" aria-label="Animation progress">
+              <span class="readout-label">FRAME</span>
+              <span id="frame-number" class="readout-value">001</span>
+              <span class="readout-total">/ 235</span>
+            </div>
+            <button id="autoplay-btn" class="hud-btn" type="button" aria-pressed="false">
+              <span class="btn-icon" id="autoplay-icon">▶</span>
+              <span id="autoplay-label">Auto-Cruise</span>
+            </button>
+            <button id="replay-btn" class="hud-btn hud-btn-ghost" type="button" title="Jump to start">
+              ↺ Replay
+            </button>
+          </div>
+        </div>
+
+        <canvas id="frame-canvas"></canvas>
+        <div class="scrim scrim-top"></div>
+        <div class="scrim scrim-bottom"></div>
+        <div class="scrim scrim-vignette"></div>
+
+        <!-- Top Hero Intro: Fades away by 30% scroll -->
+        <article id="hero-intro" class="hero-intro glass-card" aria-label="The Innova Crysta Top Features">
+          <p class="eyebrow">TOYOTA · INNOVA CRYSTA ZX</p>
+          <h1 class="hero-headline">The Innova Crysta</h1>
+          <p class="story-copy hero-subheading">
+            Command every ascent with the 2.4L GD Turbocharged Diesel engine, a 5-speed precision manual gearbox,
+            executive captain-seat lounge comfort, and a 7-airbag safety shield.
+          </p>
+          <div class="stat-row hero-features-row">
+            <div class="stat-chip">
+              <span class="stat-val">150 PS · 343 Nm</span>
+              <span class="stat-key">2.4L GD Diesel</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-val">5-Speed MT</span>
+              <span class="stat-key">Hydraulic Clutch</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-val">7 &amp; 8 Seats</span>
+              <span class="stat-key">Captain Lounge</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-val">7 SRS Airbags</span>
+              <span class="stat-key">VSC &amp; Hill Assist</span>
+            </div>
+          </div>
+          <div class="scroll-cue">
+            <span class="mouse-pill"><span class="mouse-wheel"></span></span>
+            <span>Scroll to drive</span>
+          </div>
+        </article>
+
+        <!-- Chapter 2: Side Profile Sweep (32% - 54%) -->
+        <article class="story-card glass-card story-left" data-start="0.32" data-end="0.54">
+          <p class="eyebrow">02 · COMMANDING SILHOUETTE</p>
+          <h2 class="chapter-title">Sculpted Poise<br />in Motion.</h2>
+          <p class="story-copy">
+            Long-wheelbase stability meets heavy-duty IMV ladder-frame engineering—keeping every corner planted and serene.
+          </p>
+          <div class="stat-row">
+            <div class="stat-chip">
+              <span class="stat-val">2,750 mm</span>
+              <span class="stat-key">Wheelbase</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-val">IMV</span>
+              <span class="stat-key">Chassis Platform</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chapter 3: Emerging Front-On (58% - 78%) -->
+        <article class="story-card glass-card story-right" data-start="0.58" data-end="0.78">
+          <p class="eyebrow">03 · SIGNATURE PRESENCE</p>
+          <h2 class="chapter-title">Chrome &amp; LED<br />Authority.</h2>
+          <p class="story-copy">
+            Piercing projector headlamps, sculpted fog lamps, and the unmistakable trapezoidal grille cut cleanly through mountain mist.
+          </p>
+          <div class="stat-row">
+            <div class="stat-chip">
+              <span class="stat-val">343 Nm</span>
+              <span class="stat-key">Peak Torque</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-val">2.4L</span>
+              <span class="stat-key">GD Diesel</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chapter 4: Summit Charge (82% - 100%) -->
+        <article class="story-card glass-card story-bottom" data-start="0.82" data-end="1.00">
+          <p class="eyebrow">04 · UNSTOPPABLE MOMENTUM</p>
+          <h2 class="chapter-title">Own the Horizon.</h2>
+          <p class="story-copy">
+            Built to go further, climb higher, and carry everyone in first-class comfort.
+          </p>
+        </article>
+
+        <!-- Bottom Chapter Scrubber -->
+        <nav class="chapter-rail" aria-label="Sequence chapters">
+          <div class="rail-track">
+            <div id="rail-progress" class="rail-progress"></div>
+          </div>
+          <div class="rail-stops">
+            <button class="rail-stop active" data-target="0.00" type="button">
+              <span class="stop-dot"></span>
+              <span class="stop-label">01 Crysta</span>
+            </button>
+            <button class="rail-stop" data-target="0.42" type="button">
+              <span class="stop-dot"></span>
+              <span class="stop-label">02 Profile</span>
+            </button>
+            <button class="rail-stop" data-target="0.68" type="button">
+              <span class="stop-dot"></span>
+              <span class="stop-label">03 Apex</span>
+            </button>
+            <button class="rail-stop" data-target="0.95" type="button">
+              <span class="stop-dot"></span>
+              <span class="stop-label">04 Arrival</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Highlighted Key Car Features & Live Finish Selector -->
+    <section class="py-20 bg-background-dark relative border-t border-white/5" id="highlights">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-primary flex items-center gap-1.5 mb-2">
+              <span class="material-symbols-outlined text-base">auto_awesome</span> Flagship Highlights
+            </span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight uppercase">
+              Why The Innova Crysta Leads
+            </h2>
+          </div>
+
+          <div class="glass-card px-4 py-3 rounded-2xl flex flex-wrap items-center gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Live Website Finish:</span>
+            <button class="inline-color-btn active" data-mode="black" type="button">
+              <span class="swatch swatch-black"></span> Attitude Black
+            </button>
+            <button class="inline-color-btn" data-mode="white" type="button">
+              <span class="swatch swatch-white"></span> Super White
+            </button>
+            <button class="inline-color-btn" data-mode="red" type="button">
+              <span class="swatch swatch-red"></span> Crimson Red
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Numbers Banner -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          <div class="glass-card glass-card-hover p-5 rounded-2xl transition-all duration-300">
+            <div class="text-xs uppercase tracking-widest text-primary font-bold mb-1">Torque Master</div>
+            <div class="font-display font-bold text-2xl sm:text-3xl text-white">343 Nm</div>
+            <div class="text-xs text-slate-400 mt-1">Flat curve from 1,400 – 2,800 RPM</div>
+          </div>
+          <div class="glass-card glass-card-hover p-5 rounded-2xl transition-all duration-300">
+            <div class="text-xs uppercase tracking-widest text-primary font-bold mb-1">Tightest Turn</div>
+            <div class="font-display font-bold text-2xl sm:text-3xl text-white">5.4 m</div>
+            <div class="text-xs text-slate-400 mt-1">Class-leading mountain hairpin radius</div>
+          </div>
+          <div class="glass-card glass-card-hover p-5 rounded-2xl transition-all duration-300">
+            <div class="text-xs uppercase tracking-widest text-primary font-bold mb-1">Cabin Space</div>
+            <div class="font-display font-bold text-2xl sm:text-3xl text-white">7 &amp; 8 Seats</div>
+            <div class="text-xs text-slate-400 mt-1">One-touch tumble &amp; captain chairs</div>
+          </div>
+          <div class="glass-card glass-card-hover p-5 rounded-2xl transition-all duration-300">
+            <div class="text-xs uppercase tracking-widest text-primary font-bold mb-1">Safety Ring</div>
+            <div class="font-display font-bold text-2xl sm:text-3xl text-white">7 Airbags</div>
+            <div class="text-xs text-slate-400 mt-1">GOA body + VSC + Hill-Start Assist</div>
+          </div>
+        </div>
+
+        <!-- 6 Highlighted Feature Pillars -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="glass-card glass-card-hover p-6 rounded-2xl transition-all duration-300">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined">bolt</span>
+              </span>
+              <h3 class="font-display font-bold text-base text-white uppercase">Eco &amp; Power Drive Modes</h3>
+            </div>
+            <p class="text-slate-400 text-xs leading-relaxed">
+              Toggle effortlessly between highway fuel efficiency and instant mountain-climbing diesel thrust on demand.
+            </p>
+          </div>
+
+          <div class="glass-card glass-card-hover p-6 rounded-2xl transition-all duration-300">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined">tire_repair</span>
+              </span>
+              <h3 class="font-display font-bold text-base text-white uppercase">17" Diamond-Cut Alloys</h3>
+            </div>
+            <p class="text-slate-400 text-xs leading-relaxed">
+              215/55 R17 precision-machined alloy wheels paired with double-wishbone &amp; 4-link rear suspension.
+            </p>
+          </div>
+
+          <div class="glass-card glass-card-hover p-6 rounded-2xl transition-all duration-300">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined">connected_tv</span>
+              </span>
+              <h3 class="font-display font-bold text-base text-white uppercase">8" CarPlay &amp; Android Auto</h3>
+            </div>
+            <p class="text-slate-400 text-xs leading-relaxed">
+              Capacitive touchscreen infotainment with voice navigation, reverse camera guidelines, and 6-speaker audio.
+            </p>
+          </div>
+
+          <div class="glass-card glass-card-hover p-6 rounded-2xl transition-all duration-300">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined">flare</span>
+              </span>
+              <h3 class="font-display font-bold text-base text-white uppercase">Automatic LED Projectors</h3>
+            </div>
+            <p class="text-slate-400 text-xs leading-relaxed">
+              LED projector headlamps with DRLs, chrome fog-lamp bezels, and follow-me-home illumination.
+            </p>
+          </div>
+
+          <div class="glass-card glass-card-hover p-6 rounded-2xl transition-all duration-300">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined">weekend</span>
+              </span>
+              <h3 class="font-display font-bold text-base text-white uppercase">Fold-Out Seatback Tables</h3>
+            </div>
+            <p class="text-slate-400 text-xs leading-relaxed">
+              Executive rear lounge equipped with personal fold-out tables, cup holders, and fast-charging USB ports.
+            </p>
+          </div>
+
+          <div class="glass-card glass-card-hover p-6 rounded-2xl transition-all duration-300">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined">speed</span>
+              </span>
+              <h3 class="font-display font-bold text-base text-white uppercase">Cruise Control &amp; Smart Entry</h3>
+            </div>
+            <p class="text-slate-400 text-xs leading-relaxed">
+              Push-button start/stop, smart key proximity entry, and steering-mounted cruise control for long-distance ease.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Powertrain Section -->
+    <section class="py-24 bg-surface-dark relative border-t border-white/5" id="powertrain">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-primary flex items-center gap-1.5 mb-2">
+              <span class="material-symbols-outlined text-base">hardware</span> Engineering Dominance
+            </span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight uppercase">
+              2.4L GD Diesel &amp; 5-Speed Manual
+            </h2>
+          </div>
+          <p class="text-slate-400 max-w-md text-sm mt-4 md:mt-0 leading-relaxed font-light">
+            Engineered for unstoppable long-range touring, exceptional low-rev punch, and total driver engagement in every condition.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div class="glass-card p-8 rounded-2xl flex flex-col justify-between transition-all duration-300 hover:border-slate-500/50">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-surface-card flex items-center justify-center text-primary mb-6 border border-white/10">
+                <span class="material-symbols-outlined text-2xl">engineering</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-2 uppercase tracking-wide">2.4L GD Turbocharged Engine</h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-6 font-light">
+                Equipped with 16-valve DOHC, Common Rail Direct Injection (CRDi), and Variable Nozzle Turbocharger (VNT) yielding an exhilarating 150 PS of raw diesel thrust.
+              </p>
+              <ul class="space-y-3 text-xs text-slate-300 font-medium">
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-400 text-sm">check_circle</span>
+                  <span>Displacement: 2,393 cc Inline 4-Cylinder</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-400 text-sm">check_circle</span>
+                  <span>343 Nm pulling torque available from 1,400 rpm</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-400 text-sm">check_circle</span>
+                  <span>High-durability timing chain system</span>
+                </li>
+              </ul>
+            </div>
+            <div class="pt-8 border-t border-white/10 mt-6 flex justify-between items-center text-xs">
+              <span class="text-accent-muted">Torque Delivery</span>
+              <span class="text-white font-mono font-bold">1400 - 2800 RPM FLAT CURVE</span>
+            </div>
+          </div>
+          <div class="glass-card p-8 rounded-2xl flex flex-col justify-between transition-all duration-300 hover:border-slate-500/50 border-primary/30">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-surface-card flex items-center justify-center text-primary mb-6 border border-white/10">
+                <span class="material-symbols-outlined text-2xl">settings_suggest</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-2 uppercase tracking-wide">5-Speed Precision Shifter</h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-6 font-light">
+                Crafted for pure mechanical connectivity. The short-throw 5-speed manual gearbox features hydraulic clutch assistance with seamless gate definition for effortless town and highway maneuvers.
+              </p>
+              <ul class="space-y-3 text-xs text-slate-300 font-medium">
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-400 text-sm">check_circle</span>
+                  <span>Optimized gear ratios for rapid overtakes</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-400 text-sm">check_circle</span>
+                  <span>Clutch Start System prevents accidental launch</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-400 text-sm">check_circle</span>
+                  <span>Heavy-duty flywheel for low NVH (Noise &amp; Harshness)</span>
+                </li>
+              </ul>
+            </div>
+            <div class="pt-8 border-t border-white/10 mt-6 flex justify-between items-center text-xs">
+              <span class="text-accent-muted">Clutch Feel</span>
+              <span class="text-white font-mono font-bold">LIGHTWEIGHT HYDRAULIC</span>
+            </div>
+          </div>
+          <div class="glass-card p-8 rounded-2xl flex flex-col justify-between transition-all duration-300 hover:border-slate-500/50">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-surface-card flex items-center justify-center text-primary mb-6 border border-white/10">
+                <span class="material-symbols-outlined text-2xl">tune</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-2 uppercase tracking-wide">Eco &amp; Power Drive Modes</h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-6 font-light">
+                Seamlessly switch driving characteristics on the center console to match your immediate journey requirements.
+              </p>
+              <div class="space-y-3">
+                <div class="mode-badge-eco p-3 rounded-lg bg-black/40 border border-emerald-500/30 flex items-center justify-between">
+                  <div class="flex items-center space-x-3">
+                    <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                    <span class="font-bold text-xs uppercase tracking-wider text-emerald-400">ECO Mode</span>
+                  </div>
+                  <span class="text-[11px] text-slate-400">Optimizes fuel burn &amp; throttle response</span>
+                </div>
+                <div class="mode-badge-power p-3 rounded-lg bg-black/40 border border-rose-500/30 flex items-center justify-between">
+                  <div class="flex items-center space-x-3">
+                    <span class="w-3 h-3 rounded-full bg-primary animate-pulse"></span>
+                    <span class="font-bold text-xs uppercase tracking-wider text-rose-400">POWER Mode</span>
+                  </div>
+                  <span class="text-[11px] text-slate-400">Instant torque surge &amp; full diesel thrust</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-8 border-t border-white/10 mt-6 flex justify-between items-center text-xs">
+              <span class="text-accent-muted">Fuel Capacity</span>
+              <span class="text-white font-mono font-bold">55 LITRES EXTENDED TANK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interior Section -->
+    <section class="py-24 bg-background-dark relative" id="interior">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-primary flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-base">chair</span> First-Class Lounge
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight uppercase">
+            Executive Interior &amp; Cabin Craftsmanship
+          </h2>
+          <p class="text-slate-400 text-sm font-light">
+            An opulent sanctuary constructed with meticulously selected leather, acoustic damping insulation, and rear captain seats tailored for dignitaries.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="glass-card p-6 rounded-2xl group hover:border-slate-500/50 transition-all">
+            <div class="w-10 h-10 rounded-lg bg-surface-card flex items-center justify-center text-primary mb-4 border border-white/10">
+              <span class="material-symbols-outlined">airline_seat_recline_extra</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2 uppercase">Captain Seat Layout</h3>
+            <p class="text-slate-400 text-xs leading-relaxed font-light">
+              Middle row individual executive captain chairs with dedicated foldable armrests, sliding tracks, and intuitive one-touch tumble function.
+            </p>
+          </div>
+          <div class="glass-card p-6 rounded-2xl group hover:border-slate-500/50 transition-all">
+            <div class="w-10 h-10 rounded-lg bg-surface-card flex items-center justify-center text-primary mb-4 border border-white/10">
+              <span class="material-symbols-outlined">tune</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2 uppercase">8-Way Power Seat</h3>
+            <p class="text-slate-400 text-xs leading-relaxed font-light">
+              Driver's seat with electronic 8-direction power adjustment ensuring the quintessential ergonomics for cross-country journeys.
+            </p>
+          </div>
+          <div class="glass-card p-6 rounded-2xl group hover:border-slate-500/50 transition-all">
+            <div class="w-10 h-10 rounded-lg bg-surface-card flex items-center justify-center text-primary mb-4 border border-white/10">
+              <span class="material-symbols-outlined">lightbulb</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2 uppercase">Ambient Roof Illumination</h3>
+            <p class="text-slate-400 text-xs leading-relaxed font-light">
+              Soft indirect blue ambient lighting along the roof lining creates an inviting, serene first-class lounge atmosphere at dusk.
+            </p>
+          </div>
+          <div class="glass-card p-6 rounded-2xl group hover:border-slate-500/50 transition-all">
+            <div class="w-10 h-10 rounded-lg bg-surface-card flex items-center justify-center text-primary mb-4 border border-white/10">
+              <span class="material-symbols-outlined">tablet_android</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2 uppercase">Smart Infotainment</h3>
+            <p class="text-slate-400 text-xs leading-relaxed font-light">
+              8-inch high-definition touch display equipped with Apple CarPlay, Android Auto, Bluetooth telemetry, and premium 6-speaker acoustic soundstage.
+            </p>
+          </div>
+        </div>
+        <div class="mt-8 glass-card p-6 sm:p-8 rounded-2xl border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="flex items-center space-x-4">
+            <div class="w-14 h-14 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-primary shrink-0">
+              <span class="material-symbols-outlined text-3xl">ac_unit</span>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-white uppercase text-base">Automatic Climate Control with Rear AC Vents</h4>
+              <p class="text-xs text-slate-400 font-light mt-0.5">Independent overhead digital temperature controls and roof-mounted airflow louvers for 2nd and 3rd-row passengers.</p>
+            </div>
+          </div>
+          <div class="shrink-0 flex items-center gap-3">
+            <span class="pill-chip px-4 py-2 rounded-lg bg-white/5 text-xs text-slate-200 font-medium">3-Zone Airflow</span>
+            <span class="pill-chip px-4 py-2 rounded-lg bg-white/5 text-xs text-slate-200 font-medium">Pollen Filter</span>
+          </div>
+        </div>
+        <div class="mt-12">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-xl">photo_library</span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-white uppercase tracking-wider">Interior Visual Gallery</h3>
+            </div>
+            <span class="text-xs font-semibold tracking-widest text-slate-400 uppercase">Exclusive ZX Grade Cabin</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 glass-card rounded-2xl overflow-hidden border border-white/10 group hover:border-slate-500/50 transition-all duration-300 flex flex-col">
+              <div class="relative h-64 sm:h-80 w-full overflow-hidden bg-surface-dark">
+                <img loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj1O44POcmHkhdDMAddXpss66OZfkh74qz2D82GkkrB4m2CiB4bhJCqqN3tvBZx9tDRcy1usPgLaHQFSet9Ol0msm7zKvZ0tD3hmFHLiCRxv8oLvpyScH7I2NLDnRIiSv_fZesmOak8kYJ0QyxJjxaTjpBAXTBBXQce3QK_Jm1r_1SQXbw4C1PKgqcRR-opvqvI49tJt6ejKPmnglOFKHFD_IhwggdbSlZyYpVLdfr" data-fallback="./frames/ezgif-frame-080.jpg" alt="Executive 7-Seater Captain Lounge with Hazel brown premium leather recliners" class="gallery-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute top-4 left-4">
+                  <span class="gallery-badge gallery-badge-accent px-3 py-1 rounded-full backdrop-blur-md text-xs font-semibold uppercase tracking-wider">Featured Lounge</span>
+                </div>
+              </div>
+              <div class="gallery-caption p-6 flex-1 flex flex-col justify-start bg-surface-card/80">
+                <h4 class="font-display font-bold text-xl text-white uppercase tracking-wide">Executive 7-Seater Captain Lounge</h4>
+                <p class="text-slate-400 text-sm font-light mt-1.5 leading-relaxed">Hazel brown premium leather recliners with integrated fold-out tray tables and armrests.</p>
+              </div>
+            </div>
+            <div class="glass-card rounded-2xl overflow-hidden border border-white/10 group hover:border-slate-500/50 transition-all duration-300 flex flex-col">
+              <div class="relative h-64 sm:h-80 w-full overflow-hidden bg-surface-dark">
+                <img loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLl1uK7IQQar2_iSf311FyBhoXHsWI6A3bzKpFh3ZTpfMFeajJCrC8O7NBiEI_RzRBv_Q7AptrqeO9S9D6jzqAJjWfU9XCSeG9X2UET6gQCDn2nKlvNfg1CxT3FYyJbYKRdydeTqIJ_LyUl2QHIQZrqYgb4edl5VT2uqMgS6F9EtbrY1FRA-ZXM2S12BL2ppG8Ujpz9eMSep8wPO3n3TQHRwgrc-pwnD59OlVXYKHo" data-fallback="./frames/ezgif-frame-120.jpg" alt="Driver Cockpit &amp; Infotainment" class="gallery-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute top-4 left-4">
+                  <span class="gallery-badge px-2.5 py-1 rounded-full backdrop-blur-md text-[11px] font-semibold uppercase tracking-wider">Cockpit</span>
+                </div>
+              </div>
+              <div class="gallery-caption p-6 flex-1 flex flex-col justify-start bg-surface-card/80">
+                <h4 class="font-display font-bold text-lg text-white uppercase tracking-wide">Driver Cockpit &amp; Infotainment</h4>
+                <p class="text-slate-400 text-sm font-light mt-1.5 leading-relaxed">8-inch touchscreen audio, leather steering wheel, and dark wood trim accents.</p>
+              </div>
+            </div>
+            <div class="glass-card rounded-2xl overflow-hidden border border-white/10 group hover:border-slate-500/50 transition-all duration-300 flex flex-col">
+              <div class="relative h-56 sm:h-64 w-full overflow-hidden bg-surface-dark">
+                <img loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDflg77mtuq5hJwpQggRulN7oNg_w9WrlCNQ6TWLhIqGI3hqMVG4YXeuhBVXhrvX9Vea1oRZ1jgrgHVZdl2XfK6rir5vZzhtpfpoIDWwJRc2cj0P78L0CFjF1tu9LQGo1p-dREsiEHwL6irMD6yOtJJR-AQ3k0D-FEuuhjyq76Bs8Hb7x5yuKNbA4fn3KsFHEfw7fOM-koqviVElPYRQfGuG19WqhNVvPHlgdbxVqE7" data-fallback="./frames/ezgif-frame-160.jpg" alt="5-Speed Manual Precision Shifter" class="gallery-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute top-4 left-4">
+                  <span class="gallery-badge px-2.5 py-1 rounded-full backdrop-blur-md text-[11px] font-semibold uppercase tracking-wider">Powertrain Control</span>
+                </div>
+              </div>
+              <div class="gallery-caption p-5 flex-1 flex flex-col justify-start bg-surface-card/80">
+                <h4 class="font-display font-bold text-base text-white uppercase tracking-wide">5-Speed Manual Precision Shifter</h4>
+                <p class="text-slate-400 text-xs font-light mt-1.5 leading-relaxed">Tactile leather-wrapped short throw shifter with Eco &amp; Power drive mode switches.</p>
+              </div>
+            </div>
+            <div class="lg:col-span-2 glass-card rounded-2xl overflow-hidden border border-white/10 group hover:border-slate-500/50 transition-all duration-300 flex flex-col">
+              <div class="relative h-56 sm:h-64 w-full overflow-hidden bg-surface-dark">
+                <img loading="lazy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvFWRP1K7lMyJOkztWznW7T2aljxVviFebFUgT1_KpsG4nRbjNlQM35b8Y53xv1jAMNC32ghUUuhRSVdVa1r3BD-0I8pGoa3PRu22rEp3Wi9os0TCyA-sgFeO5_LT1rKax1fApBqomHvxalrmZEU6lzizb5aeApogORxKTfbKQrLYD97hKbCUbpOAqia2IUrvXDz-XX4N6L_Hskil2c1vtimH-1H3w4fKoEGOJEMMo" data-fallback="./frames/ezgif-frame-220.jpg" alt="Ambient Roof Illumination &amp; Rear AC" class="gallery-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute top-4 left-4">
+                  <span class="gallery-badge px-2.5 py-1 rounded-full backdrop-blur-md text-[11px] font-semibold uppercase tracking-wider">Atmosphere</span>
+                </div>
+              </div>
+              <div class="gallery-caption p-5 flex-1 flex flex-col justify-start bg-surface-card/80">
+                <h4 class="font-display font-bold text-base text-white uppercase tracking-wide">Ambient Roof Illumination &amp; Rear AC</h4>
+                <p class="text-slate-400 text-xs font-light mt-1.5 leading-relaxed">Subtle ice-blue overhead LED mood lighting and dedicated digital roof AC vents.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Specifications -->
+    <section class="py-24 bg-surface-dark border-t border-white/5" id="specifications">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-primary flex items-center gap-1.5 mb-2">
+              <span class="material-symbols-outlined text-base">format_list_bulleted</span> Comprehensive Data
+            </span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight uppercase">
+              Technical Specifications (ZX Grade)
+            </h2>
+          </div>
+          <div class="mt-4 md:mt-0 flex items-center gap-3">
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+              BS6 Phase 2 Real Driving Emissions Compliant
+            </span>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+          <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-white/10">
+            <div class="p-6 sm:p-8 space-y-6">
+              <div class="flex items-center space-x-3 pb-4 border-b border-white/10">
+                <span class="material-symbols-outlined text-primary">local_gas_station</span>
+                <h3 class="font-display font-bold text-lg text-white uppercase">Engine &amp; Transmission</h3>
+              </div>
+              <dl class="space-y-4 text-sm">
+                <div class="flex justify-between items-center gap-4">
+                  <dt class="text-slate-400 font-light">Engine Code &amp; Type</dt>
+                  <dd class="text-white font-semibold text-right">2GD-FTV 2.4L D-4D Diesel</dd>
+                </div>
+                <div class="flex justify-between items-center gap-4">
+                  <dt class="text-slate-400 font-light">Engine Displacement</dt>
+                  <dd class="text-white font-mono font-semibold text-right">2,393 cc (4-Cylinder DOHC)</dd>
+                </div>
+                <div class="flex justify-between items-center gap-4">
+                  <dt class="text-slate-400 font-light">Max Power Output</dt>
+                  <dd class="text-white font-semibold text-right">110 kW (150 PS) @ 3,400 RPM</dd>
+                </div>
+                <div class="flex justify-between items-center gap-4">
+                  <dt class="text-slate-400 font-light">Max Torque</dt>
+                  <dd class="text-primary font-mono font-bold text-right">343 Nm @ 1,400 - 2,800 RPM</dd>
+                </div>
+                <div class="flex justify-between items-center gap-4">
+                  <dt class="text-slate-400 font-light">Transmission Type</dt>
+                  <dd class="text-white font-semibold text-right">5-Speed Manual (Clutch-Assist)</dd>
+                </div>
+                <div class="flex justify-between items-center gap-4">
+                  <dt class="text-slate-400 font-light">Drivetrain</dt>
+                  <dd class="text-white font-semibold text-right">Rear-Wheel Drive (RWD)</dd>
+                </div>
+                <div class="flex justify-between items-center gap-4">
+                  <dt class="text-slate-400 font-light">Fuel Tank Capacity</dt>
+                  <dd class="text-white font-semibold text-right">55 Litres</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="p-6 sm:p-8 space-y-6">
+              <div class="flex items-center space-x-3 pb-4 border-b border-white/10">
+                <span class="material-symbols-outlined text-primary">directions_car</span>
+                <h3 class="font-display font-bold text-lg text-white uppercase">Chassis, Dimensions &amp; Brakes</h3>
+              </div>
+              <dl class="space-y-4 text-sm">
+                <div class="flex justify-between items-center gap-4">
+                  <dt class="text-slate-400 font-light">Front Suspension</dt>
+                  <dd class="text-white font-semibold text-right">Double Wishbone with Torsion Bar</dd>
+                </div>
+                <div class="flex justify-between items-center gap-4">
+                  <dt class="text-slate-400 font-light">Rear Suspension</dt>
+                  <dd class="text-white font-semibold text-right">4-Link with Lateral Rod</dd>
+                </div>
+                <div class="flex justify-between items-center gap-4">
+                  <dt class="text-slate-400 font-light">Braking System</dt>
+                  <dd class="text-white font-semibold text-right">Ventilated Front Discs / Rear Drums</dd>
+                </div>
+                <div class="flex justify-between items-center gap-4">
+                  <dt class="text-slate-400 font-light">Wheels &amp; Tyres</dt>
+                  <dd class="text-white font-mono font-semibold text-right">215/55 R17 Diamond-Cut Alloy</dd>
+                </div>
+                <div class="flex justify-between items-center gap-4">
+                  <dt class="text-slate-400 font-light">Length × Width × Height</dt>
+                  <dd class="text-white font-mono font-semibold text-right">4,735 × 1,830 × 1,795 mm</dd>
+                </div>
+                <div class="flex justify-between items-center gap-4">
+                  <dt class="text-slate-400 font-light">Wheelbase</dt>
+                  <dd class="text-white font-mono font-semibold text-right">2,750 mm</dd>
+                </div>
+                <div class="flex justify-between items-center gap-4">
+                  <dt class="text-slate-400 font-light">Turning Radius</dt>
+                  <dd class="text-white font-semibold text-right">5.4 Metres (Class Leading)</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Standard Safety Shield -->
+    <section class="py-24 bg-background-dark relative" id="safety">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-primary flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-base">verified_user</span> Uncompromising Protection
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight uppercase">
+            Standard Safety Shield
+          </h2>
+          <p class="text-slate-400 text-sm font-light">
+            Engineered on the battle-tested GOA body architecture, the Crysta Top Model prioritizes passenger and pedestrian integrity.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
+            <div class="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-6">
+              <span class="material-symbols-outlined text-2xl">safety_check</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2 uppercase">7 SRS Airbag System</h3>
+            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed font-light mb-4">
+              Total passenger ring protection: dual front driver/passenger airbags, front side airbags, full curtain shield airbags, and a dedicated driver knee airbag.
+            </p>
+            <div class="text-xs font-semibold text-primary flex items-center gap-1">
+              <span>Includes Driver Knee Airbag</span>
+              <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </div>
+          </div>
+          <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
+            <div class="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-6">
+              <span class="material-symbols-outlined text-2xl">security</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2 uppercase">Vehicle Stability &amp; HAC</h3>
+            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed font-light mb-4">
+              Vehicle Stability Control (VSC) prevents spin-outs during aggressive maneuvers, while Hill-Start Assist Control (HAC) eliminates rollback on steep inclines.
+            </p>
+            <div class="text-xs font-semibold text-primary flex items-center gap-1">
+              <span>Integrated ABS + EBD + BA</span>
+              <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </div>
+          </div>
+          <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
+            <div class="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-6">
+              <span class="material-symbols-outlined text-2xl">sensors</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2 uppercase">GOA Body &amp; Sonar Sensors</h3>
+            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed font-light mb-4">
+              Global Outstanding Assessment high-tensile steel shell absorbs impact forces, complemented with front &amp; rear parking sonars and reverse camera guidelines.
+            </p>
+            <div class="text-xs font-semibold text-primary flex items-center gap-1">
+              <span>ISOFIX Child Seat Anchors</span>
+              <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Book Test Drive -->
+    <section class="py-24 bg-surface-dark relative border-t border-white/5" id="book-test-drive">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-5 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-semibold tracking-wider uppercase">
+              <span class="material-symbols-outlined text-sm">workspace_premium</span>
+              VIP Priority Concierge
+            </div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight uppercase leading-tight">
+              Reserve Your Crysta Experience Today
+            </h2>
+            <p class="text-slate-400 text-sm leading-relaxed font-light">
+              Step into the benchmark of Indian luxury mobility. Our certified dealership specialists will bring the vehicle directly to your doorstep or executive premises for an extensive test drive.
+            </p>
+            <div class="space-y-3 pt-2">
+              <div class="flex items-center space-x-3 text-slate-300 text-xs font-medium">
+                <span class="material-symbols-outlined text-emerald-400 text-lg">check_circle</span>
+                <span>Complimentary Doorstep Test Drive at your convenience</span>
+              </div>
+              <div class="flex items-center space-x-3 text-slate-300 text-xs font-medium">
+                <span class="material-symbols-outlined text-emerald-400 text-lg">check_circle</span>
+                <span>Personalized finance solutions &amp; instant trade-in appraisal</span>
+              </div>
+              <div class="flex items-center space-x-3 text-slate-300 text-xs font-medium">
+                <span class="material-symbols-outlined text-emerald-400 text-lg">check_circle</span>
+                <span>Express delivery guarantee on ZX Grade finishes</span>
+              </div>
+            </div>
+            <div class="p-5 glass-card rounded-xl border border-white/10 flex items-center space-x-4">
+              <div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-white shrink-0">
+                <span class="material-symbols-outlined text-2xl">call</span>
+              </div>
+              <div>
+                <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold">Toll-Free Direct Hotline</div>
+                <div class="text-lg font-display font-bold text-white tracking-wide">1800-425-0001 / 1800-115-001</div>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-7">
+            <div class="glass-card p-8 sm:p-10 rounded-3xl border border-white/15 glow-soft relative">
+              <h3 class="font-display font-bold text-2xl text-white mb-2 uppercase tracking-wide">
+                Book Test Drive &amp; Pricing Inquiry
+              </h3>
+              <p class="text-slate-400 text-xs mb-8 font-light">
+                Submit your credentials below to get an official quote and confirm your appointment slot.
+              </p>
+              <form id="booking-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="booking-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Full Name</label>
+                    <input id="booking-name" class="form-field w-full bg-surface-dark border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="e.g. Vikram Malhotra" required type="text" />
+                  </div>
+                  <div>
+                    <label for="booking-phone" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Mobile Number</label>
+                    <input id="booking-phone" class="form-field w-full bg-surface-dark border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="+91 98765 43210" required type="tel" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="booking-city" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">City / Location</label>
+                    <input id="booking-city" class="form-field w-full bg-surface-dark border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="e.g. Mumbai, New Delhi, Bengaluru" required type="text" />
+                  </div>
+                  <div>
+                    <label for="booking-variant" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Preferred Variant</label>
+                    <select id="booking-variant" class="form-field w-full bg-surface-dark border border-white/10 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                      <option>Innova Crysta ZX 2.4L Diesel 5-MT (Attitude Black)</option>
+                      <option>Innova Crysta ZX 2.4L Diesel 5-MT (Super White)</option>
+                      <option>Innova Crysta ZX 2.4L Diesel 5-MT (Crimson Red)</option>
+                      <option>Innova Crysta VX 2.4L Diesel 5-MT</option>
+                      <option>Innova Crysta GX 2.4L Diesel 5-MT</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label for="booking-date" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Preferred Test Drive Date</label>
+                  <input id="booking-date" class="form-field w-full bg-surface-dark border border-white/10 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" type="date" />
+                </div>
+                <div class="pt-3">
+                  <button class="cta-submit w-full bg-primary hover:bg-rose-700 text-white font-display font-bold text-sm uppercase tracking-widest py-4 rounded-xl shadow-xl shadow-rose-900/40 transition-all duration-300 flex items-center justify-center gap-2" type="submit">
+                    <span class="material-symbols-outlined text-lg">calendar_month</span>
+                    <span>Confirm Test Drive Request</span>
+                  </button>
+                </div>
+                <div id="booking-confirmation" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-xs text-emerald-300" role="status"></div>
+                <p class="text-[11px] text-slate-500 text-center pt-2">
+                  By booking, you authorize Toyota Dealership Network to contact you via Call/SMS/WhatsApp. Zero spam guaranteed.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer bg-black border-t border-white/10 py-12 text-slate-400 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex items-center space-x-3">
+        <div class="w-7 h-7 rounded bg-primary flex items-center justify-center font-display font-bold text-white text-base">
+          T
+        </div>
+        <span class="font-display font-semibold tracking-wider text-white uppercase text-sm">
+          Toyota Innova Crysta ZX 2.4L Diesel
+        </span>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6 text-slate-400">
+        <a class="hover:text-white transition-colors" href="#scroll-stage">Overview</a>
+        <a class="hover:text-white transition-colors" href="#highlights">Highlights</a>
+        <a class="hover:text-white transition-colors" href="#powertrain">Powertrain</a>
+        <a class="hover:text-white transition-colors" href="#interior">Interior</a>
+        <a class="hover:text-white transition-colors" href="#specifications">Specifications</a>
+        <a class="hover:text-white transition-colors" href="#safety">Safety</a>
+        <a class="hover:text-white transition-colors" href="#book-test-drive">Contact</a>
+      </div>
+      <div class="text-slate-500 text-[11px]">
+        © 2025 Toyota Kirloskar Motor. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

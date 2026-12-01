@@ -1,0 +1,11 @@
+{
+  "name": "inova-crysta-animated-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive scroll-driven Toyota Innova Crysta showcase with 235 mountain frames and live Black/White/Red color modes.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}
